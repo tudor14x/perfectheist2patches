@@ -55,7 +55,7 @@ ListenToEvent("AbilityKeyPressed_OnClient", function(playerActor)
 
 	StartPieMenu(playerActor, {
 		{
-			Name = "RecruitGGGGGGGGGGG",
+			Name = "Recruit",
 			Description = "Recruit a nearby NPC ($9,000)",
 			Icon = "cartelcorrupt.png"
 		},
@@ -140,13 +140,13 @@ ListenToEvent("AbilitySV", function(playerActor)
 		local plrpos = playerActor:GetActorLocation()
 		local forward = playerActor:GetActorForwardVector()
 		local behindPos = {
-			X = plrpos.X - forward.X * 50,
-			Y = plrpos.Y - forward.Y * 50,
-			Z = plrpos.Z - forward.Z * 50
+			X = plrpos.X + forward.X * 50,
+			Y = plrpos.Y + forward.Y * 50,
+			Z = plrpos.Z + forward.Z * 50
 		}
 
 		local npc = SpawnActor("PlayerAI_Rob", behindPos)
-		npc.difficulty = 1
+		npc.difficulty = 2
 		AddActorTag(npc, "CartelMember")
 
 		local npcName = GetActorName(npc)
